@@ -1,0 +1,219 @@
+/* ------------------------------------- */
+/* CSS Reset and Body Styles */
+/* ------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: "Charm", sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* ------------------------------------- */
+/* CANVAS for FIREWORKS */
+/* ------------------------------------- */
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1; /* Nằm dưới nội dung chính */
+}
+
+/* Tăng Z-index để nội dung luôn nằm trên pháo hoa */
+#main-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ------------------------------------- */
+/* HEART CONTAINER & DELAYED APPEARANCE */
+/* ------------------------------------- */
+.heart-container {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeInScale 2s ease-out forwards;
+  animation-delay: 3s;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 100%;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ------------------------------------- */
+/* HEART WRAPPER - DÙNG ĐỂ XOAY CHUNG (FIX LỖI NẰM NGANG) */
+/* ------------------------------------- */
+.heart-wrapper {
+  /* Xoay toàn bộ phần tử bọc 45 độ, làm trái tim đứng thẳng */
+  transform: rotate(45deg);
+  position: relative;
+}
+
+/* ------------------------------------- */
+/* HEART SHAPE STYLES (TRÁI TIM ĐỨNG) */
+/* ------------------------------------- */
+.heart-shape {
+  position: relative;
+  width: 150px;
+  height: 150px;
+
+  background: linear-gradient(135deg, #ff1493, #e30737); /* Đỏ hồng đậm */
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.9);
+
+  margin-top: 50px;
+}
+
+/* Hai nửa hình tròn ở trên */
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff1493, #e30737);
+}
+
+.heart-shape::before {
+  top: -50%;
+  left: 0;
+}
+
+.heart-shape::after {
+  top: 0;
+  right: 50%;
+}
+
+/* ------------------------------------- */
+/* MESSAGE & SENDER STYLES */
+/* ------------------------------------- */
+.message-box {
+  text-align: center;
+  margin-top: 20px;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 4.5s;
+  padding: 0 20px;
+  max-width: 90%;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.message-box h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: #ffc0cb;
+  text-shadow: 0 0 15px #ff69b4, 0 0 25px #ff1493;
+  margin-bottom: 10px;
+}
+
+.message-box p {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: #ffd700;
+  line-height: 1.5;
+  text-shadow: 0 0 5px #ff8c00;
+}
+
+/* ------------------------------------- */
+/* STICKER FALLING EFFECT */
+/* ------------------------------------- */
+.sticker {
+  position: fixed;
+  top: -50px;
+  font-size: 35px;
+  z-index: 5;
+  opacity: 0;
+  animation: fallDown 10s linear forwards infinite;
+  pointer-events: none;
+}
+
+@keyframes fallDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+  }
+}
+
+.sticker:nth-child(1) {
+  left: 5%;
+  animation-delay: 0s;
+  animation-duration: 9s;
+}
+.sticker:nth-child(2) {
+  left: 15%;
+  animation-delay: 2s;
+  animation-duration: 12s;
+}
+.sticker:nth-child(3) {
+  left: 30%;
+  animation-delay: 1s;
+  animation-duration: 10s;
+}
+.sticker:nth-child(4) {
+  left: 50%;
+  animation-delay: 3s;
+  animation-duration: 8s;
+}
+.sticker:nth-child(5) {
+  left: 70%;
+  animation-delay: 4.5s;
+  animation-duration: 11s;
+}
+.sticker:nth-child(6) {
+  left: 85%;
+  animation-delay: 0.5s;
+  animation-duration: 13s;
+}
+.sticker:nth-child(7) {
+  left: 95%;
+  animation-delay: 2.5s;
+  animation-duration: 9.5s;
+}
+.sticker:nth-child(8) {
+  left: 40%;
+  animation-delay: 5s;
+  animation-duration: 14s;
+}
